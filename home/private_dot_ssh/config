@@ -13,9 +13,13 @@ Host i14s48.cvhci.iar.kit.edu
   PubkeyAuthentication no
   User mmistol
 
-Host uc2.scc.kit.edu
-  HostName uc2.scc.kit.edu
-  User usort
+Host horeka hk2-x86.scc.kit.edu
+  HostName hk2-x86.scc.kit.edu
+  User ka_dt0662
+  IdentityFile ~/.ssh/id_ed25519_horeka
+  IdentitiesOnly yes
+  AddKeysToAgent yes
+  UseKeychain yes
 
 Host github.com
   AddKeysToAgent yes
