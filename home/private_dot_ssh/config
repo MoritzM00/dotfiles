@@ -13,13 +13,28 @@ Host i14s48.cvhci.iar.kit.edu
   PubkeyAuthentication no
   User mmistol
 
-Host horeka hk2-x86.scc.kit.edu
+Host horeka hk2-x86.scc.kit.edu hk2-x86-login.scc.kit.edu
   HostName hk2-x86.scc.kit.edu
   User ka_dt0662
   IdentityFile ~/.ssh/id_ed25519_horeka
   IdentitiesOnly yes
   AddKeysToAgent yes
   UseKeychain yes
+  # Reuse one authenticated connection (OTP + password only once)
+  ControlMaster auto
+  ControlPath ~/.ssh/sockets/%r@%h-%p
+  ControlPersist 4h
+
+# HoreKa compute node via tunnel (start-vscode-remote-ssh.sh + ssh -N -L 22222:<node>:22222 horeka)
+Host horeka-compute vscode-hk2
+  HostName localhost
+  Port 22222
+  User ka_dt0662
+  IdentityFile ~/.ssh/id_ed25519_horeka
+  IdentitiesOnly yes
+  StrictHostKeyChecking no
+  UserKnownHostsFile /dev/null
+  LogLevel ERROR
 
 Host github.com
   AddKeysToAgent yes
